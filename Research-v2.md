@@ -1,4 +1,37 @@
-# A mass-budget audit of collapse-driven acceleration
+# Methods and data · Third edition
+
+[Overview](README.md) · [English paper](Cosmology.pdf) · [French report](Audit-cosmologie-v2.pdf)
+
+## Part II · Reconstruction and sign constraint
+
+This section covers pages 18–23. The earlier conversion audit follows below and uses different parameters and a different clock. Its 25.62% concerns a present vacuum density target over an entire history. The new 24.3% concerns comoving mass consumed since z = 2.33. They cannot be combined.
+
+Run the commands in README.md. Both studies use the survey snapshots listed in section 3 below. The new fit uses the full compressed DESI covariance in audit_v2.py. The optional six-point void score in liaison.py is a diagonal diagnostic only and never enters the fit or information criteria.
+
+For $y=1+z$, $Y=E^2$, $A=(1-m)Y^b$, $D=1-bAC/Y$, implicit differentiation of $Y=my^3+AC$ gives
+
+$$
+Y'=(3my^2+AC')/D,\qquad
+Y''=[6my+A(C''+2bC'Y'/Y+b(b-1)C(Y'/Y)^2)]/D.
+$$
+
+The normalized cumulative history uses a fixed reference clock. The coefficient per kg is a partial derivative keeping the reference normalization and matter term fixed. Changing the unknown fraction processed rescales the derivative inversely. No local volume or absolute coupling can be inferred.
+
+In the alternative dust and vacuum interpretation, $X=Y-yY'/3$. The code checks $-X'$ against six central differences, with absolute tolerance 0.000001. The plotted transfer is divided by present critical density, H and y. It is not a measured flux.
+
+| Check | Expected output |
+|---|---|
+| Unconstrained stellar fit | m = 0.3121092, b = 0.3225564, χ² = 48.9670 |
+| Transfer zero | z = 1.09774 |
+| Three constrained starts | m = 0.3128306, b = 0.1787913, χ² = 51.3623 |
+| Dense sign check | Minimum around z = 0.21918 |
+| Required / formed at z = 2.33 | 4.11567 for h = 0.6893 |
+
+The sign restriction is enforced only on a redshift grid. The extra margin is numerical. No confidence interval for the zero crossing is implied. The reconstructed dust includes all pressureless matter. An independently measured accretion history, a local covariant transfer and perturbation tests are still missing.
+
+The elasticity paper uses the existing finite-source quadrature and adds a differential acceleration test. The nuclear exercise uses [rational maps](https://arxiv.org/abs/hep-th/9705151) and SciPy mass constants. Its helium-4 scale is calibrated, so only deuterium and helium-3 are out-of-calibration checks.
+
+## Part I · A mass-budget audit of collapse-driven acceleration
 
 [Overview](README.md) · [French report](Audit-cosmologie-v2.pdf) · [Numerical model](audit_v2.py) · [Cross-check](independent_v2.py) · [Supernova test](supernova_v2.py)
 
